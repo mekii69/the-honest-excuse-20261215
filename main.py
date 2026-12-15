@@ -10,6 +10,8 @@ EXCUSE = (
 
 
 def main() -> None:
+    # The gate accepts 1..280 characters; fail loudly rather than ship invalid.
+    assert 1 <= len(EXCUSE) <= 280, len(EXCUSE)
     out_dir = "/output" if os.path.isdir("/output") else "."
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as fh:
